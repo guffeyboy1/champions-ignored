@@ -1,0 +1,287 @@
+/* GENERAL PAGE STYLING */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f4f8;
+    color: #222;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background-color: #14213d;
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 18px;
+    color: #d6dce8;
+}
+
+/* NAVIGATION */
+
+nav {
+    background-color: #243554;
+    text-align: center;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 20px;
+}
+
+nav a:hover {
+    color: #fca311;
+    text-decoration: underline;
+}
+
+/* MAIN CONTENT */
+
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+main > h2 {
+    color: #14213d;
+    font-size: 28px;
+}
+
+/* FOUR CRITERIA SECTION */
+
+#criteria {
+    background-color: white;
+    padding: 30px;
+    margin: 40px 0;
+    border-radius: 12px;
+    border-left: 6px solid #fca311;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+#criteria h2 {
+    color: #14213d;
+}
+
+#criteria li {
+    margin-bottom: 12px;
+}
+
+/* TEAM CARDS */
+
+.team-card {
+    background-color: white;
+    border-radius: 12px;
+    margin: 30px 0;
+    overflow: hidden;
+    border-left: 8px solid var(--team-color, #14213d);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.team-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* TEAM CONTENT */
+
+.team-content {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 30px;
+}
+
+/* TEAM LOGOS */
+
+.team-logo {
+    flex: 0 0 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.team-logo img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+/* TEAM INFORMATION */
+
+.team-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.team-info h2 {
+    color: var(--team-color, #14213d);
+    font-size: 26px;
+    margin-top: 0;
+}
+
+.team-info p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* TEAM VERDICTS */
+
+.team-verdict {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    padding: 18px 30px;
+    font-size: 16px;
+    border-top: 1px solid #ddd;
+}
+
+.team-verdict strong {
+    font-weight: bold;
+}
+
+/* TEAMS MISSING CRITERIA */
+
+#miami-1974 .team-verdict,
+#fresno-1985 .team-verdict,
+#toledo-1995 .team-verdict,
+#tulane-1998 .team-verdict,
+#marshall-1999 .team-verdict,
+#utah-2004 .team-verdict {
+    background-color: #ffebee;
+    color: #b71c1c;
+}
+
+/* SCHOOL COLORS */
+
+#miami-1974 {
+    --team-color: #c3142d;
+}
+
+#asu-1975 {
+    --team-color: #8c1d40;
+}
+
+#byu-1984 {
+    --team-color: #002e5d;
+}
+
+#fresno-1985 {
+    --team-color: #db0032;
+}
+
+#toledo-1995 {
+    --team-color: #003e7e;
+}
+
+#tulane-1998 {
+    --team-color: #006747;
+}
+
+#marshall-1999 {
+    --team-color: #00b140;
+}
+
+#utah-2004 {
+    --team-color: #cc0000;
+}
+
+#boise-2006 {
+    --team-color: #0033a0;
+}
+
+#utah-2008 {
+    --team-color: #cc0000;
+}
+
+#boise-2009 {
+    --team-color: #0033a0;
+}
+
+#tcu-2010 {
+    --team-color: #4d1979;
+}
+
+#ucf-2017 {
+    --team-color: #9e7c0c;
+}
+
+/* FOOTER */
+
+footer {
+    background-color: #14213d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    .team-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .team-logo {
+        flex-basis: auto;
+    }
+
+    .team-logo img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .team-info h2 {
+        font-size: 23px;
+    }
+
+    .team-content {
+        padding: 20px;
+    }
+
+}
+/* TABLEAU VISUALIZATION */
+
+#tableau {
+    background-color: white;
+    padding: 30px;
+    margin: 40px 0;
+    border-radius: 12px;
+    border-left: 6px solid #fca311;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+#tableau h2 {
+    color: #14213d;
+    font-size: 28px;
+    margin-top: 0;
+}
+
+#tableau p {
+    margin-bottom: 25px;
+}
+
+.tableauPlaceholder {
+    width: 100%;
+    overflow: hidden;
+}

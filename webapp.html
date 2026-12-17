@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>National Champion Evaluator | Champions Ignored</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; line-height: 1.55; color: #1b2940; background: #f2f4f8; }
+    header { background: #14213d; color: white; padding: 42px 20px; text-align: center; }
+    header h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 5vw, 2.6rem); }
+    header p { margin: 0; color: #d6dce8; }
+    nav { background: #243554; padding: 14px; text-align: center; }
+    nav a { color: white; margin: 0 12px; font-weight: bold; text-decoration: none; }
+    nav a:hover, nav a:focus-visible { color: #fca311; text-decoration: underline; }
+    main { max-width: 800px; margin: 34px auto; padding: 0 18px 30px; }
+    .panel { background: white; padding: clamp(18px, 4vw, 32px); border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.08); margin-bottom: 22px; }
+    h2 { margin: 0 0 12px; }
+    .intro { margin-top: 0; }
+    .grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    label { font-weight: bold; }
+    input, select { width: 100%; min-width: 0; padding: 12px; border: 1px solid #8b9bb1; border-radius: 7px; background: white; font: inherit; color: #1b2940; }
+    input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #fca311; outline-offset: 2px; }
+    .full { grid-column: 1/-1; }
+    .hint { font-size: .87rem; color: #44546a; font-weight: normal; }
+    .buttons { display:flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    button { border: 0; border-radius: 8px; padding: 12px 18px; font-weight: bold; font-size: 1rem; cursor: pointer; }
+    button[type=submit] { background: #14213d; color: #fff; }
+    button[type=reset] { background: #e5eaf1; color: #14213d; }
+    .result { border-left: 7px solid #8b9bb1; }
+    .result.pass { border-left-color: #16803f; background: #f0f9f2; }
+    .result.fail { border-left-color: #b93232; background: #fff3f2; }
+    .result ul { padding-left: 22px; margin-bottom: 0; }
+    .result li { margin: 5px 0; }
+    .small { font-size: .9rem; color: #46556b; }
+    footer { text-align:center; background:#14213d; color:white; padding: 22px; }
+    @media(max-width: 560px) { .grid { grid-template-columns: 1fr; } nav a { display: inline-block; margin: 3px 8px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>National Champion Evaluator</h1>
+    <p>Does your team meet the Champions Ignored criteria?</p>
+  </header>
+  <nav aria-label="Site navigation">
+    <a href="scratch.html">Champions Ignored</a>
+    <a href="index.html">Professional Resume</a>
+  </nav>
+  <main>
+    <section class="panel" aria-labelledby="about-title">
+      <h2 id="about-title">Make your case</h2>
+      <p class="intro">Enter a college football team's season information. This evaluator checks the same four criteria used on the Champions Ignored scratch page. It evaluates what <strong>you enter</strong>, not an external football database.</p>
+    </section>
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Team information</h2>
+      <form id="evaluator">
+        <div class="grid">
+          <div class="field">
+            <label for="team">Team name</label>
+            <input id="team" name="team" type="text" maxlength="80" placeholder="e.g., Boise State" required>
+          </div>
+          <div class="field">
+            <label for="year">Season year</label>
+            <input id="year" name="year" type="number" min="1869" max="2100" step="1" placeholder="e.g., 2006" required>
+          </div>
+          <div class="field full">
+            <label for="conference">Conference (or independent)</label>
+            <input id="conference" name="conference" type="text" maxlength="80" placeholder="e.g., WAC" required>
+          </div>
+          <div class="field">
+            <label for="nonpower">Outside the power conferences of its era?</label>
+            <select id="nonpower" required><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No</option></select>
+          </div>
+          <div class="field">
+            <label for="wins">Wins</label>
+            <input id="wins" type="number" min="0" max="30" step="1" value="13" required>
+          </div>
+          <div class="field">
+            <label for="losses">Losses <span class="hint">(including bowl)</span></label>
+            <input id="losses" type="number" min="0" max="30" step="1" value="0" required>
+          </div>
+          <div class="field">
+            <label for="ties">Ties</label>
+            <input id="ties" type="number" min="0" max="30" step="1" value="0" required>
+          </div>
+          <div class="field">
+            <label for="top10">Defeated a Top 10 opponent?</label>
+            <select id="top10" required><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No</option></select>
+          </div>
+          <div class="field">
+            <label for="rank">Final national poll ranking <span class="hint">(1–25 or unranked)</span></label>
+            <select id="rank" required><option value="">Choose one</option><option value="unranked">Unranked</option></select>
+          </div>
+        </div>
+        <div class="buttons"><button type="submit">Evaluate Team</button><button type="reset">Clear Form</button></div>
+      </form>
+    </section>
+    <section id="result" class="panel result" aria-live="polite" aria-atomic="true" hidden></section>
+    <p class="small">Note: A passing verdict is based on this site's custom criteria, not an official NCAA national championship award. Ties count as undefeated because the rule is no losses.</p>
+  </main>
+  <footer>Created for Champions Ignored | Jonas Guffey</footer>
+  <script>
+    const form = document.getElementById('evaluator');
+    const result = document.getElementById('result');
+    const rankSelect = document.getElementById('rank');
+    for (let i = 1; i <= 25; i++) {
+      const option = document.createElement('option');
+      option.value = String(i);
+      option.textContent = '#' + i;
+      rankSelect.appendChild(option);
+    }
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const name = document.getElementById('team').value.trim();
+      const conference = document.getElementById('conference').value.trim();
+      const year = Number(document.getElementById('year').value);
+      const wins = Number(document.getElementById('wins').value);
+      const losses = Number(document.getElementById('losses').value);
+      const ties = Number(document.getElementById('ties').value);
+      const validRecord = [wins, losses, ties].every(n => Number.isInteger(n) && n >= 0 && n <= 30) && (wins + losses + ties > 0);
+      if (!name || !conference || !Number.isInteger(year) || year < 1869 || year > 2100 || !validRecord) {
+        result.hidden = false;
+        result.className = 'panel result fail';
+        result.textContent = 'Please enter a valid team, year, conference, and season record.';
+        return;
+      }
+      const checklist = [
+        ['Non-power conference', document.getElementById('nonpower').value === 'yes'],
+        ['Undefeated season (no losses)', losses === 0],
+        ['At least one Top 10 victory', document.getElementById('top10').value === 'yes'],
+        ['Ranked in a final national poll', rankSelect.value !== 'unranked']
+      ];
+      const passed = checklist.every(item => item[1]);
+      const count = checklist.filter(item => item[1]).length;
+      result.hidden = false;
+      result.className = 'panel result ' + (passed ? 'pass' : 'fail');
+      result.replaceChildren();
+      const heading = document.createElement('h2');
+      heading.textContent = passed ? '🏆 Meets all four criteria!' : 'Not all criteria met';
+      result.appendChild(heading);
+      const summary = document.createElement('p');
+      summary.textContent = `${name} (${year}) | ${conference} | ${wins}-${losses}${ties ? '-' + ties : ''} | ${count} of 4 criteria met`;
+      result.appendChild(summary);
+      const detail = document.createElement('p');
+      detail.textContent = passed ? 'Congratulations! Under Champions Ignored rules, this team qualifies as a Mid-Major National Champion.' : 'This team does not qualify under the four Champions Ignored rules. Here is what it met and missed:';
+      result.appendChild(detail);
+      const list = document.createElement('ul');
+      checklist.forEach(([label, yes]) => {
+        const item = document.createElement('li');
+        item.textContent = `${yes ? '✓' : '✗'} ${label}: ${yes ? 'Pass' : 'Missing'}`;
+        list.appendChild(item);
+      });
+      result.appendChild(list);
+      result.scrollIntoView({behavior:'smooth', block:'nearest'});
+    });
+    form.addEventListener('reset', function() {
+      result.hidden = true;
+      result.className = 'panel result';
+      result.replaceChildren();
+    });
+  </script>
+</body>
+</html>
